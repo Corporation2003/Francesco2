@@ -1,0 +1,1065 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Francesco Dominoni — Portfolio</title>
+  <meta name="description" content="Francesco Dominoni — Journalist, Videographer, Customer Success & Digital Transformation Specialist. Media, strategy, CRM enablement, AI-driven content, and modern web delivery."/>
+  <style>
+    :root{
+      --bg:#07070a;
+      --panel:#0f1016;
+      --panel2:#0b0c11;
+      --text:#f4f6ff;
+      --muted:rgba(244,246,255,.72);
+      --muted2:rgba(244,246,255,.55);
+      --line:rgba(255,255,255,.10);
+      --accent:#8b5cf6; /* violet */
+      --accent2:#22d3ee; /* cyan */
+      --shadow: 0 20px 60px rgba(0,0,0,.55);
+      --radius: 18px;
+      --radius2: 26px;
+      --max: 1180px;
+      --navh: 76px;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:var(--font);
+      background: radial-gradient(1200px 700px at 20% -10%, rgba(139,92,246,.18), transparent 55%),
+                  radial-gradient(1000px 600px at 110% 20%, rgba(34,211,238,.12), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      overflow-x:hidden;
+    }
+
+    a{color:inherit; text-decoration:none}
+    button, input, textarea{font-family:inherit}
+    .container{width:min(var(--max), calc(100% - 40px)); margin:0 auto}
+
+    /* ---------- NAV ---------- */
+    .nav{
+      position:fixed; inset:0 0 auto 0;
+      height:var(--navh);
+      z-index:50;
+      backdrop-filter:saturate(140%) blur(12px);
+      background: linear-gradient(to bottom, rgba(7,7,10,.78), rgba(7,7,10,.30));
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .nav-inner{
+      height:100%;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:18px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+      min-width:220px;
+    }
+    .mark{
+      width:38px; height:38px; border-radius:12px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(34,211,238,.85), transparent 55%),
+        radial-gradient(circle at 70% 70%, rgba(139,92,246,.85), transparent 55%),
+        rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow: 0 14px 28px rgba(0,0,0,.35);
+    }
+    .brand b{letter-spacing:.2px}
+    .brand small{display:block; color:var(--muted2); font-weight:500; margin-top:2px}
+
+    .menu{
+      display:flex; align-items:center; gap:18px;
+    }
+    .menu a{
+      color:var(--muted);
+      font-weight:600;
+      font-size:14px;
+      padding:10px 10px;
+      border-radius:12px;
+      transition:all .25s ease;
+      position:relative;
+    }
+    .menu a:hover{color:var(--text); background:rgba(255,255,255,.06)}
+    .menu a.active{color:var(--text); background:rgba(255,255,255,.08)}
+    .menu a.active::after{
+      content:"";
+      position:absolute; left:12px; right:12px; bottom:6px;
+      height:2px; border-radius:99px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      opacity:.9;
+    }
+
+    .nav-actions{display:flex; align-items:center; gap:10px}
+    .btn{
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      padding:10px 14px;
+      border-radius:14px;
+      font-weight:700;
+      font-size:14px;
+      cursor:pointer;
+      transition:transform .18s ease, background .25s ease, border-color .25s ease;
+      display:inline-flex; align-items:center; gap:10px;
+      user-select:none;
+    }
+    .btn:hover{transform:translateY(-1px); background:rgba(255,255,255,.09); border-color:rgba(255,255,255,.20)}
+    .btn.primary{
+      border:none;
+      background: linear-gradient(90deg, rgba(139,92,246,.98), rgba(34,211,238,.92));
+      box-shadow: 0 18px 40px rgba(139,92,246,.16);
+    }
+    .btn.primary:hover{transform:translateY(-1px) scale(1.01)}
+    .btn .dot{
+      width:8px; height:8px; border-radius:99px;
+      background:rgba(255,255,255,.90);
+      box-shadow: 0 0 0 6px rgba(255,255,255,.08);
+    }
+
+    .burger{
+      width:44px; height:44px; border-radius:14px;
+      display:none;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      cursor:pointer;
+      align-items:center; justify-content:center;
+      transition:background .25s ease, transform .18s ease;
+    }
+    .burger:hover{background:rgba(255,255,255,.09); transform:translateY(-1px)}
+    .burger span{
+      width:18px; height:2px; background:rgba(255,255,255,.85);
+      position:relative; border-radius:99px;
+    }
+    .burger span::before,.burger span::after{
+      content:"";
+      position:absolute; left:0; width:18px; height:2px; border-radius:99px;
+      background:rgba(255,255,255,.85);
+      transition:transform .25s ease, top .25s ease, opacity .25s ease;
+    }
+    .burger span::before{top:-6px}
+    .burger span::after{top:6px}
+    .burger[aria-expanded="true"] span{background:transparent}
+    .burger[aria-expanded="true"] span::before{top:0; transform:rotate(45deg)}
+    .burger[aria-expanded="true"] span::after{top:0; transform:rotate(-45deg)}
+
+    .mobile-drawer{
+      position:fixed; top:var(--navh); left:0; right:0;
+      background: rgba(7,7,10,.92);
+      backdrop-filter: blur(14px);
+      border-bottom:1px solid rgba(255,255,255,.10);
+      transform: translateY(-16px);
+      opacity:0; pointer-events:none;
+      transition: opacity .25s ease, transform .25s ease;
+      z-index:49;
+    }
+    .mobile-drawer.open{
+      opacity:1; transform: translateY(0);
+      pointer-events:auto;
+    }
+    .mobile-links{
+      display:flex; flex-direction:column; gap:6px;
+      padding:16px 18px 18px;
+    }
+    .mobile-links a{
+      padding:12px 12px;
+      border-radius:14px;
+      color:var(--muted);
+      font-weight:700;
+      background: rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .mobile-links a:hover{color:var(--text); background:rgba(255,255,255,.07)}
+
+    @media (max-width: 980px){
+      .menu{display:none}
+      .burger{display:flex}
+      .brand{min-width:auto}
+    }
+
+    /* ---------- SECTIONS ---------- */
+    section{scroll-margin-top: calc(var(--navh) + 18px)}
+    .hero{
+      min-height: calc(100svh);
+      padding-top: var(--navh);
+      position:relative;
+      display:grid;
+      align-items:stretch;
+      overflow:hidden;
+    }
+
+    /* HERO background image + parallax vibe */
+    .hero-bg{
+      position:absolute; inset:0;
+      background-image:
+        linear-gradient(to bottom, rgba(7,7,10,.35), rgba(7,7,10,.92)),
+        url("https://slategrey-stinkbug-965261.hostingersite.com/francesco_dominoni/immagini/francesco_dominoni_4.PNG");
+      background-size: cover;
+      background-position: center;
+      filter: saturate(1.08) contrast(1.05);
+      transform: scale(1.06);
+      will-change: transform;
+    }
+
+    /* HERO animated ambient gradient (Animation #1) */
+    .hero-ambient{
+      position:absolute; inset:-20%;
+      background:
+        radial-gradient(800px 520px at 20% 30%, rgba(139,92,246,.22), transparent 55%),
+        radial-gradient(780px 540px at 70% 40%, rgba(34,211,238,.18), transparent 58%),
+        radial-gradient(700px 520px at 50% 90%, rgba(255,255,255,.05), transparent 55%);
+      mix-blend-mode: screen;
+      filter: blur(22px);
+      opacity:.85;
+      animation: floatGlow 10s ease-in-out infinite;
+      pointer-events:none;
+    }
+    @keyframes floatGlow{
+      0%,100%{transform: translate3d(0,0,0) rotate(0deg)}
+      50%{transform: translate3d(-18px, 10px, 0) rotate(1.2deg)}
+    }
+
+    .hero-inner{
+      position:relative;
+      z-index:2;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:28px;
+      padding: 64px 0 44px;
+      align-items:center;
+    }
+
+    .badge{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 12px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color:var(--muted);
+      font-weight:700;
+      font-size:13px;
+      width:fit-content;
+      box-shadow: 0 18px 40px rgba(0,0,0,.25);
+    }
+    .badge .pulse{
+      width:9px; height:9px; border-radius:99px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 0 0 rgba(139,92,246,.45);
+      animation: pulse 2.2s ease infinite;
+    }
+    @keyframes pulse{
+      0%{box-shadow:0 0 0 0 rgba(139,92,246,.40)}
+      60%{box-shadow:0 0 0 14px rgba(139,92,246,.00)}
+      100%{box-shadow:0 0 0 0 rgba(139,92,246,.00)}
+    }
+
+    h1{
+      margin:14px 0 10px;
+      font-size: clamp(34px, 4.6vw, 58px);
+      line-height:1.02;
+      letter-spacing:-.9px;
+    }
+    .subtitle{
+      margin:0;
+      font-size: clamp(16px, 2vw, 20px);
+      color:rgba(255,255,255,.86);
+      font-weight:700;
+    }
+    .lead{
+      margin:16px 0 22px;
+      color:var(--muted);
+      font-size: 16px;
+      line-height:1.7;
+      max-width: 58ch;
+    }
+
+    .hero-ctas{display:flex; gap:12px; flex-wrap:wrap}
+    .ghost{
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(0,0,0,.28);
+    }
+
+    .hero-card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+      padding:18px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero-card::before{
+      content:"";
+      position:absolute; inset:-1px;
+      background: radial-gradient(600px 260px at 20% 10%, rgba(34,211,238,.22), transparent 60%),
+                  radial-gradient(560px 260px at 70% 70%, rgba(139,92,246,.18), transparent 60%);
+      opacity:.9;
+      pointer-events:none;
+    }
+    .hero-card-inner{position:relative}
+    .kpi{
+      display:grid; grid-template-columns: 1fr 1fr;
+      gap:12px;
+      margin-top:12px;
+    }
+    .kpi .item{
+      padding:12px;
+      border-radius:16px;
+      background: rgba(0,0,0,.22);
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .kpi .item b{display:block; font-size:18px}
+    .kpi .item span{color:var(--muted2); font-size:13px; font-weight:650}
+
+    .scroll-cue{
+      position:absolute; left:50%; bottom:18px;
+      transform:translateX(-50%);
+      display:flex; flex-direction:column; align-items:center; gap:8px;
+      color:rgba(255,255,255,.65);
+      font-weight:700;
+      font-size:12px;
+      letter-spacing:.3px;
+      z-index:3;
+      user-select:none;
+    }
+    .mouse{
+      width:28px; height:44px; border-radius:999px;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(0,0,0,.25);
+      position:relative;
+      overflow:hidden;
+    }
+    .mouse::after{
+      content:"";
+      position:absolute; left:50%; top:10px;
+      width:4px; height:8px; border-radius:99px;
+      background:rgba(255,255,255,.75);
+      transform:translateX(-50%);
+      animation: wheel 1.4s ease-in-out infinite;
+    }
+    @keyframes wheel{
+      0%{transform:translate(-50%, 0); opacity:.95}
+      70%{transform:translate(-50%, 14px); opacity:.15}
+      100%{transform:translate(-50%, 0); opacity:.0}
+    }
+
+    @media (max-width: 980px){
+      .hero-inner{grid-template-columns: 1fr; padding: 44px 0 44px}
+      .hero-card{max-width: 720px}
+      .scroll-cue{display:none}
+    }
+
+    /* ---------- GENERIC PANELS ---------- */
+    .section{
+      padding: 82px 0;
+    }
+    .section h2{
+      margin:0 0 10px;
+      font-size: clamp(26px, 3vw, 38px);
+      letter-spacing:-.5px;
+    }
+    .section p.section-lead{
+      margin:0 0 26px;
+      color:var(--muted);
+      line-height:1.7;
+      max-width: 70ch;
+    }
+
+    .grid{
+      display:grid;
+      gap:16px;
+    }
+    .grid.cols-3{grid-template-columns: repeat(3, 1fr)}
+    .grid.cols-2{grid-template-columns: repeat(2, 1fr)}
+    @media (max-width: 980px){
+      .grid.cols-3{grid-template-columns: 1fr}
+      .grid.cols-2{grid-template-columns: 1fr}
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius);
+      padding:18px;
+      box-shadow: 0 12px 40px rgba(0,0,0,.35);
+      position:relative;
+      overflow:hidden;
+      transform: translateY(0);
+      transition: transform .18s ease, border-color .25s ease, background .25s ease;
+    }
+    .card:hover{
+      transform: translateY(-2px);
+      border-color: rgba(255,255,255,.18);
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+    }
+    .card h3{margin:2px 0 8px; font-size:18px; letter-spacing:-.2px}
+    .card p{margin:0; color:var(--muted); line-height:1.65}
+    .tag{
+      display:inline-flex; gap:8px; align-items:center;
+      font-size:12px; font-weight:800; letter-spacing:.2px;
+      color:rgba(255,255,255,.82);
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      padding:8px 10px;
+      border-radius:999px;
+      margin-bottom:10px;
+    }
+    .tag i{
+      width:10px; height:10px; border-radius:99px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      display:inline-block;
+    }
+
+    /* ---------- CREDIBILITY BAR (Animation #2: reveal on scroll) ---------- */
+    .cred-wrap{
+      margin-top:-34px;
+      position:relative;
+      z-index:10;
+    }
+    .cred{
+      background: rgba(15,16,22,.72);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding:14px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      justify-content:space-between;
+    }
+    .cred .pill{
+      display:flex; align-items:center; gap:10px;
+      padding:12px 12px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.22);
+      color:rgba(255,255,255,.86);
+      font-weight:800;
+      font-size:13px;
+      flex: 1 1 240px;
+      min-width: 240px;
+      opacity:0;
+      transform: translateY(12px);
+    }
+    .cred .pill span{
+      color:var(--muted2);
+      font-weight:750;
+    }
+    .icon{
+      width:30px; height:30px; border-radius:12px;
+      background:
+        radial-gradient(circle at 35% 35%, rgba(34,211,238,.55), transparent 60%),
+        radial-gradient(circle at 70% 70%, rgba(139,92,246,.55), transparent 60%),
+        rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      flex:0 0 auto;
+    }
+    .reveal .pill{
+      animation: riseIn .65s cubic-bezier(.2,.9,.2,1) forwards;
+    }
+    .reveal .pill:nth-child(1){animation-delay:.05s}
+    .reveal .pill:nth-child(2){animation-delay:.12s}
+    .reveal .pill:nth-child(3){animation-delay:.19s}
+    .reveal .pill:nth-child(4){animation-delay:.26s}
+    .reveal .pill:nth-child(5){animation-delay:.33s}
+    .reveal .pill:nth-child(6){animation-delay:.40s}
+    .reveal .pill:nth-child(7){animation-delay:.47s}
+    @keyframes riseIn{
+      to{opacity:1; transform:translateY(0)}
+    }
+
+    /* ---------- SERVICES (Animation #3: card shimmer + hover lift) ---------- */
+    .services .card::before{
+      content:"";
+      position:absolute; inset:-60%;
+      background: radial-gradient(320px 220px at var(--mx, 20%) var(--my, 20%), rgba(34,211,238,.12), transparent 60%),
+                  radial-gradient(320px 220px at calc(var(--mx, 20%) + 30%) calc(var(--my, 20%) + 30%), rgba(139,92,246,.10), transparent 60%);
+      transform: rotate(10deg);
+      opacity:.8;
+      pointer-events:none;
+      transition: opacity .2s ease;
+    }
+    .services .card:hover::before{opacity:1}
+
+    /* Featured Work gentle 3D tilt */
+    .tilt{
+      transform-style:preserve-3d;
+    }
+
+    /* ---------- PROCESS ---------- */
+    .steps{
+      counter-reset: step;
+    }
+    .step{
+      position:relative;
+      padding-left:52px;
+    }
+    .step::before{
+      counter-increment: step;
+      content: counter(step);
+      position:absolute; left:0; top:4px;
+      width:36px; height:36px; border-radius:14px;
+      display:grid; place-items:center;
+      font-weight:900;
+      background: linear-gradient(135deg, rgba(139,92,246,.95), rgba(34,211,238,.80));
+      color:#07070a;
+      box-shadow: 0 14px 30px rgba(139,92,246,.16);
+    }
+    .step p{margin:0; color:var(--muted); line-height:1.65}
+    .step b{display:block; margin:0 0 6px}
+
+    /* ---------- CTA ---------- */
+    .cta{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: 26px;
+      padding:26px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .cta::before{
+      content:"";
+      position:absolute; inset:-40%;
+      background: radial-gradient(500px 240px at 20% 30%, rgba(34,211,238,.18), transparent 62%),
+                  radial-gradient(520px 260px at 75% 65%, rgba(139,92,246,.16), transparent 62%);
+      filter: blur(10px);
+      opacity:.9;
+      pointer-events:none;
+    }
+    .cta .inner{position:relative; display:flex; align-items:flex-start; justify-content:space-between; gap:18px}
+    .cta p{color:var(--muted); margin:10px 0 0; line-height:1.7}
+    @media (max-width: 980px){
+      .cta .inner{flex-direction:column}
+    }
+
+    /* ---------- CONTACT FORM ---------- */
+    form{
+      display:grid;
+      gap:12px;
+      margin-top:14px;
+    }
+    label{
+      display:grid;
+      gap:8px;
+      font-weight:800;
+      color:rgba(255,255,255,.86);
+      font-size:13px;
+      letter-spacing:.2px;
+    }
+    input, textarea{
+      width:100%;
+      background: rgba(0,0,0,.30);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius: 14px;
+      padding:12px 12px;
+      color:var(--text);
+      outline:none;
+      transition:border-color .2s ease, background .2s ease, transform .15s ease;
+    }
+    input:focus, textarea:focus{
+      border-color: rgba(34,211,238,.35);
+      background: rgba(0,0,0,.38);
+      transform: translateY(-1px);
+    }
+    textarea{min-height:120px; resize:vertical}
+    .form-row{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    @media (max-width: 720px){
+      .form-row{grid-template-columns: 1fr}
+    }
+
+    .form-note{
+      color:var(--muted2);
+      font-size:12px;
+      line-height:1.5;
+      margin-top:8px;
+    }
+    .toast{
+      margin-top:12px;
+      padding:12px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      color:rgba(255,255,255,.88);
+      display:none;
+    }
+    .toast.ok{border-color: rgba(34,211,238,.28)}
+    .toast.err{border-color: rgba(255,255,255,.18)}
+
+    /* ---------- FOOTER ---------- */
+    footer{
+      padding: 28px 0 42px;
+      border-top:1px solid rgba(255,255,255,.08);
+      color:var(--muted2);
+      font-weight:650;
+    }
+    .foot{
+      display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      *{animation:none !important; transition:none !important; scroll-behavior:auto !important}
+      .hero-ambient{display:none}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="mark" aria-hidden="true"></div>
+        <div>
+          <b>Francesco Dominoni</b>
+          <small>Journalist • Videographer • Digital Transformation</small>
+        </div>
+      </div>
+
+      <nav class="menu" aria-label="Primary navigation">
+        <a href="#home" class="active">Home</a>
+        <a href="#services">Services</a>
+        <a href="#work">Featured Work</a>
+        <a href="#about">About</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn" href="#work"><span class="dot" aria-hidden="true"></span> View Portfolio</a>
+        <a class="btn primary" href="#contact">Book a Meeting</a>
+
+        <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+      <div class="mobile-links">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#work">Featured Work</a>
+        <a href="#about">About</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main id="home" class="hero" role="main">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-ambient" aria-hidden="true"></div>
+
+    <div class="container hero-inner">
+      <div>
+        <div class="badge">
+          <span class="pulse" aria-hidden="true"></span>
+          Dublin, Ireland • Available for international projects
+        </div>
+
+        <h1>Francesco Dominoni</h1>
+        <p class="subtitle">Journalist • Videographer • Customer Success & Digital Transformation Specialist</p>
+        <p class="lead">
+          I help organisations, institutions, and professionals communicate clearly, adopt digital platforms effectively,
+          and create real value through media, strategy, and technology.
+        </p>
+
+        <div class="hero-ctas">
+          <a class="btn primary" href="#contact">Book a Meeting</a>
+          <a class="btn ghost" href="#work">View Portfolio</a>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="Highlights">
+        <div class="hero-card-inner">
+          <div class="tag"><i aria-hidden="true"></i> Trust, clarity, long-term value</div>
+          <p style="margin:0; color:var(--muted); line-height:1.7">
+            I combine editorial rigor, enterprise CRM enablement, and hands-on execution — from interviews and video
+            production to digital delivery and stakeholder alignment.
+          </p>
+
+          <div class="kpi" aria-label="Key achievements">
+            <div class="item"><b>20+ years</b><span>Professional experience</span></div>
+            <div class="item"><b>2,000+</b><span>Published articles</span></div>
+            <div class="item"><b>ADM 201</b><span>Salesforce Certified Admin</span></div>
+            <div class="item"><b>AI Essentials</b><span>Google Certified</span></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="scroll-cue" aria-hidden="true">
+      <div class="mouse"></div>
+      <div>Scroll</div>
+    </div>
+  </main>
+
+  <!-- CREDIBILITY BAR -->
+  <div class="container cred-wrap">
+    <div id="credibility" class="cred" aria-label="Credibility highlights">
+      <div class="pill"><div class="icon" aria-hidden="true"></div> 20+ years <span>professional experience</span></div>
+      <div class="pill"><div class="icon" aria-hidden="true"></div> 2,000+ <span>published articles</span></div>
+      <div class="pill"><div class="icon" aria-hidden="true"></div> Salesforce <span>Certified Admin (ADM 201)</span></div>
+      <div class="pill"><div class="icon" aria-hidden="true"></div> Google <span>AI Essentials Certified</span></div>
+      <div class="pill"><div class="icon" aria-hidden="true"></div> Member <span>Italian Journalists’ Union</span></div>
+      <div class="pill"><div class="icon" aria-hidden="true"></div> Ireland & Italy <span>international experience</span></div>
+      <div class="pill"><div class="icon" aria-hidden="true"></div> Enterprise <span>clients & institutions</span></div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services" class="section services">
+    <div class="container">
+      <h2>What I Do</h2>
+      <p class="section-lead">
+        Clear outcomes, modern execution — built for credibility, adoption, and measurable results.
+      </p>
+
+      <div class="grid cols-3">
+        <article class="card">
+          <div class="tag"><i aria-hidden="true"></i> Journalism</div>
+          <h3>Journalism & Professional Interviews</h3>
+          <p>In-depth interviews, editorial content, and institutional storytelling for media, organisations, and public figures.</p>
+          <p style="margin-top:10px; color:rgba(255,255,255,.85); font-weight:800">Outcome: <span style="color:var(--muted)">Credible narratives that build authority and trust.</span></p>
+        </article>
+
+        <article class="card">
+          <div class="tag"><i aria-hidden="true"></i> Video</div>
+          <h3>Video Production & Visual Storytelling</h3>
+          <p>Professional video content for interviews, documentaries, training, events, and digital platforms.</p>
+          <p style="margin-top:10px; color:rgba(255,255,255,.85); font-weight:800">Outcome: <span style="color:var(--muted)">Clear, engaging visual communication with long-term value.</span></p>
+        </article>
+
+        <article class="card">
+          <div class="tag"><i aria-hidden="true"></i> CRM</div>
+          <h3>Customer Success & CRM Enablement</h3>
+          <p>Customer Success management, Salesforce optimisation, user adoption, and stakeholder alignment.</p>
+          <p style="margin-top:10px; color:rgba(255,255,255,.85); font-weight:800">Outcome: <span style="color:var(--muted)">Higher platform adoption, reduced friction, increased customer value.</span></p>
+        </article>
+
+        <article class="card">
+          <div class="tag"><i aria-hidden="true"></i> AI Strategy</div>
+          <h3>Digital Strategy & AI-Driven Content</h3>
+          <p>AI-powered workflows, prompt engineering, content optimisation, and automation strategies.</p>
+          <p style="margin-top:10px; color:rgba(255,255,255,.85); font-weight:800">Outcome: <span style="color:var(--muted)">Faster execution, consistency, and smarter decision-making.</span></p>
+        </article>
+
+        <article class="card">
+          <div class="tag"><i aria-hidden="true"></i> Delivery</div>
+          <h3>Project & Event Management</h3>
+          <p>End-to-end management of digital, media, and institutional projects across sectors.</p>
+          <p style="margin-top:10px; color:rgba(255,255,255,.85); font-weight:800">Outcome: <span style="color:var(--muted)">On-time delivery, aligned stakeholders, measurable results.</span></p>
+        </article>
+
+        <article class="card">
+          <div class="tag"><i aria-hidden="true"></i> Web</div>
+          <h3>Web & Landing Page Development</h3>
+          <p>Strategic structure, content architecture, and conversion-focused landing pages.</p>
+          <p style="margin-top:10px; color:rgba(255,255,255,.85); font-weight:800">Outcome: <span style="color:var(--muted)">Websites that communicate clearly and convert effectively.</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED WORK -->
+  <section id="work" class="section">
+    <div class="container">
+      <h2>Featured Work</h2>
+      <p class="section-lead">
+        Proof over promises — selected workstreams that reflect long-term value and real-world impact.
+      </p>
+
+      <div class="grid cols-3">
+        <article class="card tilt">
+          <div class="tag"><i aria-hidden="true"></i> Institutions</div>
+          <h3>Institutional Interviews & Cultural Projects</h3>
+          <p>Video interviews and editorial coverage for cultural institutions and international organisations.</p>
+          <p style="margin-top:10px; color:rgba(255,255,255,.85); font-weight:800">Impact: <span style="color:var(--muted)">Increased visibility, long-term digital assets.</span></p>
+        </article>
+
+        <article class="card tilt">
+          <div class="tag"><i aria-hidden="true"></i> Salesforce</div>
+          <h3>Customer Success & CRM Transformation</h3>
+          <p>Enterprise CRM projects across finance, technology, and professional services.</p>
+          <p style="margin-top:10px; color:rgba(255,255,255,.85); font-weight:800">Impact: <span style="color:var(--muted)">Improved adoption, reduced escalations, operational efficiency.</span></p>
+        </article>
+
+        <article class="card tilt">
+          <div class="tag"><i aria-hidden="true"></i> AI Delivery</div>
+          <h3>AI & Digital Content Projects</h3>
+          <p>AI-enabled content creation and workflow automation initiatives.</p>
+          <p style="margin-top:10px; color:rgba(255,255,255,.85); font-weight:800">Impact: <span style="color:var(--muted)">Faster production cycles, scalable content strategies.</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section">
+    <div class="container">
+      <h2>About Me</h2>
+      <p class="section-lead">
+        I am a journalist, videographer, and digital professional with over two decades of experience working across media,
+        technology, customer success, and project management.
+      </p>
+
+      <div class="grid cols-2">
+        <article class="card">
+          <h3>My background</h3>
+          <p>
+            My background combines editorial rigor, enterprise digital transformation, and hands-on execution, developed through work
+            in Ireland and Italy with international organisations, financial institutions, technology companies, and cultural bodies.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>How I think</h3>
+          <p>
+            I believe in clarity over noise, substance over hype, and solutions that actually work.
+            Whether I’m producing a documentary, optimising a CRM platform, or designing a digital strategy,
+            my focus is always on impact, credibility, and long-term value.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process" class="section">
+    <div class="container">
+      <h2>How I Work</h2>
+      <p class="section-lead">A simple, professional process that reduces friction and keeps delivery predictable.</p>
+
+      <div class="grid cols-2 steps">
+        <article class="card step">
+          <b>Discovery & Objectives</b>
+          <p>Understanding goals, audience, constraints, and success metrics.</p>
+        </article>
+        <article class="card step">
+          <b>Strategy & Planning</b>
+          <p>Clear structure, tools, timelines, and responsibilities.</p>
+        </article>
+        <article class="card step">
+          <b>Execution & Production</b>
+          <p>Content creation, platform delivery, or project implementation.</p>
+        </article>
+        <article class="card step">
+          <b>Delivery & Follow-Up</b>
+          <p>Review, optimisation, and measurable outcomes.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section">
+    <div class="container">
+      <div class="cta">
+        <div class="inner">
+          <div>
+            <h2 style="margin:0 0 8px;">Let’s Work Together</h2>
+            <p>If you’re looking for clarity, structure, and results — let’s talk.</p>
+          </div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a class="btn primary" href="#contact">Book a Call</a>
+            <a class="btn" href="#contact">Request Collaboration</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <div class="container">
+      <h2>Contact</h2>
+      <p class="section-lead">Fast, direct, and frictionless. Send a message and I’ll reply as soon as possible.</p>
+
+      <div class="grid cols-2">
+        <article class="card">
+          <h3>Direct details</h3>
+          <p><b>Email:</b> <a href="mailto:francescodominus@gmail.com">francescodominus@gmail.com</a></p>
+          <p style="margin-top:10px;"><b>Phone / WhatsApp:</b> <a href="tel:+353851225730">+353 85 122 5730</a></p>
+          <p style="margin-top:10px; color:var(--muted); line-height:1.7">
+            Prefer a quick call? Use the form to share context and I’ll propose the best next step.
+          </p>
+          <p class="form-note">
+            Tip: If you publish on Hostinger, make sure the page is served over HTTPS (Formspree requires it in many setups).
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Send a message</h3>
+
+          <!-- FORM: Formspree working setup -->
+          <form id="contactForm" action="https://formspree.io/f/mwpgbwnd" method="POST">
+            <div class="form-row">
+              <label>
+                Name
+                <input type="text" name="name" placeholder="Your full name" autocomplete="name" />
+              </label>
+
+              <label>
+                Email <span style="color:rgba(34,211,238,.95)">*</span>
+                <input type="email" name="email" placeholder="you@email.com" autocomplete="email" required />
+              </label>
+            </div>
+
+            <label>
+              Description
+              <textarea name="message" placeholder="Tell me what you need (project, interview, CRM, video, website...)"></textarea>
+            </label>
+
+            <!-- Optional: subject helps you in inbox -->
+            <input type="hidden" name="subject" value="New message from Francesco Dominoni portfolio site" />
+
+            <button class="btn primary" type="submit">Send</button>
+
+            <div id="formToast" class="toast" role="status" aria-live="polite"></div>
+          </form>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container foot">
+      <div>© <span id="year"></span> Francesco Dominoni • Dublin, Ireland • Available for international projects</div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <a href="#home">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ---------- Year ----------
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // ---------- Mobile menu ----------
+    const burger = document.querySelector(".burger");
+    const drawer = document.getElementById("mobileDrawer");
+    const drawerLinks = drawer.querySelectorAll("a");
+
+    function setDrawer(open){
+      burger.setAttribute("aria-expanded", open ? "true" : "false");
+      drawer.classList.toggle("open", open);
+      drawer.setAttribute("aria-hidden", open ? "false" : "true");
+    }
+    burger.addEventListener("click", () => {
+      const open = burger.getAttribute("aria-expanded") !== "true";
+      setDrawer(open);
+    });
+    drawerLinks.forEach(a => a.addEventListener("click", () => setDrawer(false)));
+
+    // Close drawer on resize to desktop
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 980) setDrawer(false);
+    });
+
+    // ---------- Active menu highlight ----------
+    const sections = ["home","services","work","about","process","contact"].map(id => document.getElementById(id));
+    const navLinks = Array.from(document.querySelectorAll(".menu a"));
+    function setActive(id){
+      navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + id));
+    }
+
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) setActive(e.target.id);
+      });
+    }, { rootMargin: "-45% 0px -50% 0px", threshold: 0.01 });
+
+    sections.forEach(s => s && obs.observe(s));
+
+    // ---------- Hero background subtle parallax ----------
+    const heroBg = document.querySelector(".hero-bg");
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY || 0;
+      heroBg.style.transform = `scale(1.06) translate3d(0, ${Math.min(y * 0.06, 40)}px, 0)`;
+    }, { passive: true });
+
+    // ---------- Credibility bar reveal on scroll (Animation #2 trigger) ----------
+    const cred = document.getElementById("credibility");
+    const credObs = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) cred.classList.add("reveal");
+    }, { threshold: 0.25 });
+    credObs.observe(cred);
+
+    // ---------- Services shimmer follows cursor (Animation #3) ----------
+    const serviceCards = document.querySelectorAll(".services .card");
+    serviceCards.forEach(card => {
+      card.addEventListener("mousemove", (e) => {
+        const r = card.getBoundingClientRect();
+        const mx = ((e.clientX - r.left) / r.width) * 100;
+        const my = ((e.clientY - r.top) / r.height) * 100;
+        card.style.setProperty("--mx", mx + "%");
+        card.style.setProperty("--my", my + "%");
+      });
+    });
+
+    // ---------- Featured Work: gentle tilt ----------
+    const tiltCards = document.querySelectorAll(".tilt");
+    tiltCards.forEach(card => {
+      card.addEventListener("mousemove", (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `translateY(-2px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg)`;
+      });
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "";
+      });
+    });
+
+    // ---------- Formspree: ensure working + show success/error ----------
+    const form = document.getElementById("contactForm");
+    const toast = document.getElementById("formToast");
+
+    function showToast(msg, ok=true){
+      toast.textContent = msg;
+      toast.className = "toast " + (ok ? "ok" : "err");
+      toast.style.display = "block";
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      // Basic client-side check for required email
+      const email = form.querySelector('input[name="email"]').value.trim();
+      if(!email){
+        showToast("Please enter your email (required).", false);
+        return;
+      }
+
+      const formData = new FormData(form);
+      try{
+        const res = await fetch(form.action, {
+          method: "POST",
+          body: formData,
+          headers: { "Accept": "application/json" }
+        });
+
+        if(res.ok){
+          form.reset();
+          showToast("✅ Message sent successfully. Thank you — I’ll reply soon.", true);
+        } else {
+          const data = await res.json().catch(() => ({}));
+          const errMsg = data?.errors?.[0]?.message || "Something went wrong. Please try again.";
+          showToast("❌ " + errMsg, false);
+        }
+      } catch(err){
+        showToast("❌ Network error. Please check your connection and try again.", false);
+      }
+    });
+  </script>
+</body>
+</html>
